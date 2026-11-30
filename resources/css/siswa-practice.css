@@ -1,0 +1,285 @@
+/* Latihan siswa — kertas, tinta, dan penanda sederhana. */
+.practice-intro {
+    margin: 0.55rem 0 0;
+    max-width: 64ch;
+    color: var(--tinta-lembut);
+}
+
+.practice-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+    margin-bottom: 1.2rem;
+    padding: 0.8rem 1rem;
+    border-left: 4px solid var(--stabilo);
+    background: var(--kertas-2);
+}
+.practice-summary p { margin: 0; }
+
+.practice-topic-card {
+    min-width: 0;
+    margin-top: 1rem;
+    padding: 1.1rem;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--kertas-2);
+}
+.practice-topic-card__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.7rem;
+}
+.practice-topic-card__heading .ui-card__title { margin-bottom: 0; }
+.practice-topic-card__description { margin: 0.8rem 0; color: var(--tinta-lembut); }
+.practice-task-list {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--garis);
+    border-bottom: 1px solid var(--garis);
+    list-style: none;
+}
+.practice-task-list__item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.35rem 0.8rem;
+    min-height: 32px;
+}
+.practice-task-list__name { font-weight: 700; }
+.practice-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--tinta-lembut);
+    font-size: 1rem;
+}
+.practice-status--done { color: var(--tinta); font-weight: 700; }
+.practice-status--muted { color: var(--tinta-lembut); }
+.practice-topic-card__action { margin-top: 0.9rem; }
+.practice-topic-card .ui-alert { margin-top: 0.85rem; }
+
+.practice-page-topline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+}
+.practice-back-link { display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; }
+.practice-topic-label { color: var(--tinta-lembut); font-weight: 700; }
+.practice-flash { margin-block: 0.9rem; }
+.practice-panel {
+    min-width: 0;
+    margin-top: 1.2rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--kertas-2);
+}
+.practice-panel__eyebrow {
+    margin-bottom: 0.45rem;
+    color: var(--primer);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+.practice-panel__title { margin-bottom: 0.8rem; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+.practice-help { margin: 0 0 1rem; color: var(--tinta-lembut); }
+.practice-passage,
+.practice-keyword-passage {
+    margin: 1rem 0 1.25rem;
+    padding: 1rem;
+    border: 1px solid var(--garis);
+    border-left: 4px solid var(--aksen-garis);
+    border-radius: var(--radius);
+    background: var(--kertas);
+}
+.practice-passage p,
+.practice-passage__text { margin: 0; white-space: pre-wrap; line-height: 1.75; }
+.practice-options { display: grid; gap: 0.55rem; margin: 1rem 0 1.1rem; padding: 0; border: 0; }
+.practice-options legend { margin-bottom: 0.65rem; font-weight: 700; }
+.practice-option {
+    display: flex;
+    min-height: 54px;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.55rem 0.7rem;
+    border: 1.5px solid var(--garis);
+    border-radius: var(--radius);
+    background: var(--kertas);
+    cursor: pointer;
+}
+.practice-option:has(input:checked) { background: var(--stabilo); }
+.practice-option input { width: 20px; height: 20px; flex: 0 0 auto; accent-color: var(--primer); }
+.practice-option__letter {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--garis);
+    border-radius: 50%;
+    background: var(--kertas-2);
+    font-weight: 700;
+}
+.practice-answer-form { display: grid; gap: 1rem; }
+.practice-response {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    border: 1.5px solid var(--sukses);
+    border-radius: var(--radius);
+    background: var(--kertas);
+}
+.practice-response[data-state="error"] { border-color: var(--aksen-garis); }
+.practice-response__message { margin: 0; font-weight: 700; }
+.practice-response__explanation { margin: 0.5rem 0 0; color: var(--tinta-lembut); }
+.practice-next-link { margin-top: 1rem; }
+
+.keyword-token {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    margin: 0 0.05rem;
+    padding: 0.15rem 0.35rem;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--tinta);
+    font: inherit;
+    line-height: 1.7;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--tinta-lembut);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+.keyword-token:hover { background: var(--kertas-2); }
+.keyword-token.is-selected {
+    border-color: var(--garis);
+    background: var(--stabilo);
+    color: var(--tinta);
+    font-weight: 700;
+    text-decoration: none;
+}
+.practice-keyword-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+.practice-keyword-count { margin: 0; font-weight: 700; }
+
+.branch-pool,
+.branch-group {
+    min-width: 0;
+    padding: 0.9rem;
+    border: 1.5px solid var(--garis);
+    border-radius: var(--radius);
+    background: var(--kertas);
+}
+.branch-pool { margin-bottom: 1rem; }
+.branch-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+.branch-section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 0.7rem; margin-bottom: 0.65rem; }
+.branch-section-heading h3 { margin: 0; font-family: var(--font-isi); font-size: 1.05rem; font-weight: 700; }
+.branch-section-heading p { margin: 0; color: var(--tinta-lembut); font-size: 1rem; }
+.branch-group__count { color: var(--tinta-lembut); font-size: 1rem; font-weight: 700; }
+.branch-dropzone {
+    display: flex;
+    min-height: 72px;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.5rem;
+    border: 1px dashed var(--tinta-lembut);
+    border-radius: 6px;
+    list-style: none;
+}
+.branch-dropzone:empty::before {
+    content: "Letakkan kata di sini";
+    align-self: center;
+    color: var(--tinta-lembut);
+    font-size: 1rem;
+}
+.branch-dropzone--pool { min-height: 90px; border-style: solid; background: var(--kertas-2); }
+.branch-word {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 0.35rem 0.45rem;
+    width: min(100%, 250px);
+    padding: 0.35rem;
+    border: 1.5px solid var(--garis);
+    border-radius: 6px;
+    background: var(--kertas-2);
+}
+.branch-word__handle {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--garis);
+    border-radius: 5px;
+    background: var(--kertas);
+    color: var(--tinta);
+    cursor: grab;
+    touch-action: none;
+}
+.branch-word__handle:active { cursor: grabbing; }
+.branch-word__label { min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
+.branch-word__select-wrap { grid-column: 1 / -1; }
+.branch-word__select { min-height: 44px; padding-block: 0.35rem; font-size: 1rem; }
+.branch-word.is-dragging { opacity: 0.55; }
+.branch-dropzone .sortable-ghost { opacity: 0.35; }
+.branch-dropzone .sortable-fallback { border: 2px dashed var(--primer); }
+.practice-keyboard-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin: 0.2rem 0;
+    color: var(--tinta-lembut);
+}
+.practice-keyboard-note svg { flex: 0 0 auto; margin-top: 0.2rem; }
+.practice-keyboard-note p { margin: 0; }
+
+.practice-panel button:focus-visible,
+.practice-panel select:focus-visible,
+.practice-topic-card a:focus-visible {
+    outline: 3px solid var(--stabilo);
+    outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+    .branch-groups { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 575.98px) {
+    .practice-summary { align-items: flex-start; }
+    .practice-topic-card { padding: 0.95rem; }
+    .practice-topic-card__heading { align-items: flex-start; }
+    .practice-task-list__item { align-items: flex-start; }
+    .practice-topic-card__action { width: 100%; }
+    .practice-panel { padding: 0.9rem; }
+    .practice-keyword-toolbar { align-items: stretch; }
+    .practice-keyword-toolbar .ui-button { width: 100%; }
+    .branch-word { width: 100%; }
+    .practice-next-link { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .practice-panel *, .practice-topic-card *, .branch-word * { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+.practice-branch-feedback { margin: 0.55rem 0 0; padding-left: 1.25rem; color: var(--tinta-lembut); }
+.practice-branch-feedback li { margin: 0.2rem 0; }

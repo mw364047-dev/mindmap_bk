@@ -1,0 +1,54 @@
+
+# Laravel environment - jangan unggah kredensial
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/vendor
+/node_modules
+
+# Build assets
+/public/build
+/public/hot
+/public/storage
+
+# Laravel cache, log, dan session
+/.phpunit.cache
+/storage/*.key
+/storage/logs/*
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/framework/testing/*
+/bootstrap/cache/*.php
+
+# Database dan backup
+/database/*.sqlite
+/database/*.sqlite-*
+/database/backups/
+/backups/
+*.sql.gz
+*.dump
+
+# Composer credentials
+/auth.json
+
+# Laravel Homestead
+Homestead.json
+Homestead.yaml
+
+# NPM logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor
+/.fleet
+/.idea
+/.vscode
+
+# Operating system
+.DS_Store
+Thumbs.db

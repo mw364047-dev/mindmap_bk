@@ -1,0 +1,365 @@
+/* Blok B — ruang belajar siswa: kertas, tinta, dan penanda progres. */
+.student-eyebrow {
+    margin: 0 0 0.45rem;
+    color: var(--tinta-lembut);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.student-lead {
+    max-width: 66ch;
+    margin: 0.65rem 0 0;
+    color: var(--tinta-lembut);
+}
+
+.student-progress__summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.student-progress__count {
+    margin: 0 0 0.65rem;
+    color: var(--tinta);
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.student-dashboard-stack,
+.student-learning-stack {
+    display: grid;
+    gap: 1rem;
+}
+
+.student-next-card,
+.student-paper {
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--kertas);
+}
+
+.student-next-card {
+    background: var(--kertas-2);
+}
+
+.student-next-card h2,
+.student-paper h2 {
+    margin: 0 0 0.65rem;
+}
+
+.student-next-card p:not(.student-eyebrow) {
+    max-width: 62ch;
+    margin: 0 0 1rem;
+    color: var(--tinta-lembut);
+}
+
+.student-primary-action {
+    min-height: 48px;
+}
+
+.student-progress-card .ui-card__description {
+    max-width: 66ch;
+}
+
+.student-progress-meter {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    margin: 0.2rem 0 1rem;
+}
+
+.student-progress-meter__label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    color: var(--tinta-lembut);
+}
+
+.student-progress-meter__label strong {
+    color: var(--tinta);
+    font-family: var(--font-judul);
+    font-size: 1.35rem;
+}
+
+.student-progress-meter__track {
+    height: 12px;
+    overflow: hidden;
+    border: 1.5px solid var(--garis);
+    border-radius: 999px;
+    background: var(--kertas-2);
+}
+
+.student-progress-meter__track span {
+    display: block;
+    height: 100%;
+    border-right: 1.5px solid var(--garis);
+    background: var(--primer);
+}
+
+.student-checklist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.student-checklist li {
+    display: grid;
+    min-width: 0;
+    min-height: 44px;
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--tinta-lembut);
+}
+
+.student-checklist li.is-done {
+    color: var(--tinta);
+}
+
+.student-checklist li.is-done > svg {
+    color: var(--sukses-teks);
+}
+
+.student-checklist__status {
+    color: var(--tinta-lembut);
+    font-size: 1rem;
+}
+
+.student-reassurance,
+.student-supporting-note {
+    margin: 0;
+    color: var(--tinta-lembut);
+    font-size: 1rem;
+}
+
+.student-paper {
+    max-width: 900px;
+}
+
+.student-page-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--tinta-lembut);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.student-page-markers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 1.25rem;
+}
+
+.student-page-markers a {
+    display: inline-flex;
+    width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--kertas-2);
+    color: var(--tinta);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.student-page-markers a[aria-current="page"] {
+    background: var(--stabilo);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+}
+
+.student-material-content {
+    max-width: 70ch;
+    color: var(--tinta);
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+
+.student-material-content > :first-child { margin-top: 0; }
+.student-material-content > :last-child { margin-bottom: 0; }
+.student-material-content h2,
+.student-material-content h3 { margin-top: 1.2rem; }
+.student-material-content ul,
+.student-material-content ol { padding-left: 1.4rem; }
+.student-material-content li { margin-block: 0.35rem; }
+
+.student-page-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--garis);
+}
+
+.student-page-actions form { margin: 0; }
+.student-page-actions__hint { color: var(--tinta-lembut); font-size: 1rem; }
+
+.student-map-frame {
+    margin-top: 1.25rem;
+    overflow: hidden;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--kertas-2);
+}
+
+.student-map-frame__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--garis);
+}
+
+.student-map-frame__heading h3,
+.student-branch-notes h3 {
+    margin: 0;
+    font-family: var(--font-judul);
+    font-size: 1.2rem;
+}
+
+.student-readonly-label {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--tinta-lembut);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.student-jsmind {
+    width: 100%;
+    min-width: 0;
+    min-height: 380px;
+    overflow: auto;
+    background: var(--kertas-2);
+}
+
+.student-jsmind jmnode {
+    border: 1.5px solid var(--primer) !important;
+    border-radius: var(--radius);
+    background: var(--kertas) !important;
+    color: var(--tinta) !important;
+    font-family: var(--font-isi) !important;
+    font-size: 16px !important;
+}
+
+.student-jsmind jmnode.root {
+    border-color: var(--tinta) !important;
+    background: var(--primer) !important;
+    color: var(--kertas) !important;
+    font-weight: 700 !important;
+}
+
+.student-map-status {
+    margin: 0;
+    padding: 0.6rem 1rem;
+    border-top: 1px solid var(--garis);
+    color: var(--tinta-lembut);
+    font-size: 1rem;
+}
+
+.student-branch-notes {
+    margin-top: 1.3rem;
+}
+
+.student-branch-notes ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: branch;
+}
+
+.student-branch-notes li {
+    min-width: 0;
+    padding: 0.9rem;
+    border-left: 4px solid var(--stabilo);
+    background: var(--kertas-2);
+    counter-increment: branch;
+}
+
+.student-branch-notes li h4 {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-isi);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.student-branch-notes li p {
+    margin: 0;
+    color: var(--tinta-lembut);
+}
+
+.student-finish-form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--garis);
+}
+
+.student-finish-form p { max-width: 54ch; margin: 0; color: var(--tinta-lembut); }
+.student-guide-list { display: grid; gap: 0.85rem; padding-left: 1.5rem; }
+.student-guide-list li { padding-left: 0.25rem; }
+
+.student-guide-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-top: 1.2rem;
+    padding: 0.9rem;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--kertas-2);
+}
+
+.student-guide-note svg { flex: 0 0 auto; color: var(--info-teks); }
+.student-guide-note p { margin: 0; }
+
+.student-unavailable > svg { margin-bottom: 0.6rem; color: var(--primer); }
+.student-unavailable p { max-width: 65ch; color: var(--tinta-lembut); }
+
+@media (max-width: 575.98px) {
+    .student-progress__summary { align-items: flex-start; flex-direction: column; gap: 0; }
+    .student-progress__title { margin-bottom: 0.2rem; }
+    .student-progress__count { margin-bottom: 0.65rem; }
+    .student-checklist { grid-template-columns: 1fr; }
+    .student-page-actions,
+    .student-finish-form { align-items: stretch; flex-direction: column; }
+    .student-page-actions > *,
+    .student-page-actions .ui-button,
+    .student-page-actions form,
+    .student-page-actions form .ui-button,
+    .student-finish-form .ui-button { width: 100%; }
+    .student-page-actions__hint { display: none; }
+    .student-branch-notes ol { grid-template-columns: 1fr; }
+    .student-jsmind { min-height: 340px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .student-next-card,
+    .student-page-markers a { transition: none; }
+}

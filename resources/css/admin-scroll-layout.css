@@ -1,0 +1,185 @@
+/*
+ * Shell admin: sidebar tidak mengikuti scroll konten.
+ * Desktop: viewport dikunci, hanya .app-main yang menggulir.
+ * Mobile: scroll halaman normal dan navigasi menjadi drawer.
+ */
+
+@media (min-width: 768px) {
+    body.app-body.app-body--admin {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .app-shell.app-shell--admin {
+        display: grid;
+        grid-template-columns: 250px minmax(0, 1fr);
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .app-shell.app-shell--admin > .role-sidebar {
+        position: relative;
+        align-self: stretch;
+        width: 250px;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        scrollbar-gutter: stable;
+    }
+
+    .app-shell.app-shell--admin > .app-main {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-width: 0;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        scrollbar-gutter: stable;
+    }
+
+    .app-shell.app-shell--admin > .app-main > .app-content {
+        flex: 0 0 auto;
+        min-height: min-content;
+    }
+
+    .app-shell.app-shell--admin .app-footer {
+        flex: 0 0 auto;
+    }
+
+    .admin-mobile-toolbar,
+    .admin-sidebar-backdrop {
+        display: none !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    body.app-body.app-body--admin {
+        height: auto;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .app-shell.app-shell--admin {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .app-shell.app-shell--admin > .role-sidebar {
+        position: fixed;
+        z-index: 1200;
+        inset: 0 auto 0 0;
+        display: flex;
+        width: min(86vw, 320px);
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        box-shadow: 8px 0 24px rgb(29 43 42 / 14%);
+        transform: translateX(-105%);
+        visibility: hidden;
+        transition: transform 150ms ease, visibility 150ms ease;
+    }
+
+    .app-shell.app-shell--admin > .role-sidebar.is-mobile-open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .app-shell.app-shell--admin > .app-main {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        min-width: 0;
+        overflow: visible;
+    }
+
+    .app-shell.app-shell--admin > .app-main > .app-content {
+        width: min(100% - 2rem, var(--lebar-konten));
+        min-height: 0;
+        padding-block: 1rem 2rem;
+    }
+
+    .admin-mobile-toolbar {
+        position: sticky;
+        z-index: 100;
+        top: 0;
+        display: flex;
+        min-height: 56px;
+        align-items: center;
+        gap: 1rem;
+        padding: .45rem 1rem;
+        border-bottom: 1px solid var(--garis);
+        background: var(--kertas);
+    }
+
+    .admin-mobile-toolbar__toggle {
+        display: inline-flex;
+        min-width: 44px;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        gap: .5rem;
+        padding: .45rem .7rem;
+        border: 1px solid var(--garis);
+        border-radius: 4px;
+        background: transparent;
+        color: var(--tinta);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .admin-mobile-toolbar__label {
+        color: var(--tinta-lembut);
+        font-size: .9rem;
+        font-weight: 700;
+    }
+
+    .admin-sidebar-backdrop:not([hidden]) {
+        position: fixed;
+        z-index: 1100;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: rgb(29 43 42 / 48%);
+        cursor: pointer;
+    }
+
+    body.admin-mobile-menu-open {
+        overflow: hidden;
+    }
+}
+
+.admin-mobile-toolbar__toggle:focus-visible,
+.admin-sidebar-backdrop:focus-visible,
+.app-shell.app-shell--admin .role-sidebar__link:focus-visible {
+    outline: 3px solid var(--stabilo);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-shell.app-shell--admin > .role-sidebar {
+        transition: none;
+    }
+}

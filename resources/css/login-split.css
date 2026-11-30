@@ -1,0 +1,462 @@
+/* Token khusus layar login. */
+:root {
+    --mm-green: #0F4A3C;
+    --mm-cream: #F7F2EA;
+    --mm-yellow: #F2B632;
+    --mm-ink: #1C2B26;
+}
+
+/* Login dua panel. Token khusus login mengikuti Blok B. */
+.halaman-login {
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    background: var(--mm-cream);
+    color: var(--mm-ink);
+}
+
+.halaman-login .login-layout,
+.halaman-login .login-layout__row {
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.halaman-login .login-art-panel {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--mm-green);
+    color: var(--mm-cream);
+}
+
+.halaman-login .login-map {
+    display: block;
+    width: min(100%, 760px);
+    height: auto;
+    max-height: 82vh;
+    overflow: visible;
+}
+
+.halaman-login .login-map__branches path {
+    stroke-width: 8;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: login-branch-grow 900ms cubic-bezier(.2, .65, .3, 1) forwards;
+}
+
+@keyframes login-branch-grow {
+    to { stroke-dashoffset: 0; }
+}
+
+.halaman-login .login-map__leaf {
+    fill: var(--mm-cream);
+    stroke: var(--mm-cream);
+    stroke-width: 3;
+}
+
+.halaman-login .login-map__leaf--active {
+    fill: var(--mm-yellow);
+    stroke: var(--mm-yellow);
+}
+
+.halaman-login .login-map__root {
+    fill: var(--mm-cream);
+    stroke: var(--mm-cream);
+    stroke-width: 3;
+}
+
+.halaman-login .login-map__labels {
+    fill: var(--mm-cream);
+    font-family: var(--font-isi);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.halaman-login .login-map__root-label {
+    fill: var(--mm-green);
+    font-size: 25px;
+}
+
+.halaman-login .login-form-panel {
+    display: flex;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    flex-direction: column;
+    padding: 1.25rem clamp(1.25rem, 4vw, 3.5rem) 1.5rem;
+    background: var(--mm-cream);
+    color: var(--mm-ink);
+}
+
+.halaman-login .login-brand {
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    padding-top: clamp(.5rem, 2.5vh, 1.5rem);
+}
+
+.halaman-login .login-brand__link {
+    display: inline-flex;
+    max-width: 100%;
+    min-height: 44px;
+    align-items: center;
+    text-decoration: none;
+}
+
+.halaman-login .login-brand__image {
+    display: block;
+    width: clamp(220px, 22vw, 280px);
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.halaman-login .login-main {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    padding-block: 1.5rem;
+}
+
+.halaman-login .login-content {
+    width: min(100%, 400px);
+    margin-inline: auto;
+}
+
+.halaman-login .login-form {
+    width: 100%;
+    max-width: 400px;
+    margin: 0;
+    text-align: left;
+}
+
+.halaman-login .login-form__title {
+    margin: 0;
+    color: var(--mm-ink);
+    font-family: var(--font-judul);
+    font-size: clamp(2rem, 3.2vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.12;
+}
+
+.halaman-login .login-form__status {
+    margin: .45rem 0 0;
+    color: var(--mm-ink);
+    font-size: .9rem;
+    line-height: 1.35;
+}
+
+.halaman-login .login-form__help {
+    margin: .5rem 0 1.4rem;
+    color: var(--mm-ink);
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+.halaman-login .login-fields {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+}
+
+.halaman-login .login-field {
+    display: grid;
+    min-width: 0;
+    gap: .35rem;
+}
+
+.halaman-login .login-field .label-form {
+    display: block;
+    margin: 0;
+    color: var(--mm-ink);
+    font-family: var(--font-isi);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.halaman-login .login-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: .65rem .8rem;
+    border: 1.5px solid var(--mm-green);
+    border-radius: 8px;
+    background: var(--mm-cream);
+    color: var(--mm-ink);
+    font: inherit;
+}
+
+.halaman-login .login-input::placeholder {
+    color: var(--mm-ink);
+    opacity: .8;
+}
+
+.halaman-login .login-input:focus-visible {
+    outline: 3px solid var(--mm-yellow);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--mm-ink);
+}
+
+.halaman-login .login-password {
+    position: relative;
+    width: 100%;
+}
+
+.halaman-login .login-input--password {
+    padding-right: 3.5rem;
+}
+
+.halaman-login .login-password__toggle {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--mm-green);
+    cursor: pointer;
+}
+
+.halaman-login .login-password__toggle:hover {
+    opacity: .78;
+}
+
+.halaman-login .login-password__toggle svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+}
+
+.halaman-login .login-password__toggle [hidden] {
+    display: none !important;
+}
+
+.halaman-login .login-remember {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: .65rem;
+    color: var(--mm-ink);
+    line-height: 1.35;
+}
+
+.halaman-login .login-remember input {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+    margin: 0;
+    accent-color: var(--mm-green);
+}
+
+.halaman-login .login-submit {
+    display: inline-flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: .7rem 1rem;
+    border: 1.5px solid var(--mm-green);
+    border-radius: 8px;
+    background: var(--mm-green);
+    color: var(--mm-cream);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.halaman-login .login-submit:hover {
+    filter: brightness(.9);
+    color: var(--mm-cream);
+}
+
+.halaman-login .login-recovery {
+    margin: .8rem 0 0;
+    color: var(--mm-ink);
+    line-height: 1.4;
+}
+
+.halaman-login .login-recovery a {
+    display: inline-block;
+    min-height: 44px;
+    padding-block: .45rem;
+    color: var(--mm-green);
+    font-weight: 700;
+    text-underline-offset: .18em;
+}
+
+.halaman-login .login-error {
+    display: grid;
+    gap: .2rem;
+    margin: .15rem 0 0;
+    padding-left: 1.2rem;
+    color: var(--mm-ink);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+/* Fokus pada kontrol selain input memakai tinta, bukan aksen kuning. */
+.halaman-login .login-input:focus-visible,
+.halaman-login .login-remember input:focus-visible {
+    outline: 3px solid var(--mm-yellow);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--mm-ink) !important;
+}
+
+.halaman-login .login-brand__link:focus-visible,
+.halaman-login .login-password__toggle:focus-visible,
+.halaman-login .login-submit:focus-visible,
+.halaman-login .login-recovery a:focus-visible,
+.halaman-login .login-skip-link:focus-visible {
+    outline: 3px solid var(--mm-green);
+    outline-offset: 3px;
+    box-shadow: none !important;
+}
+
+@media (max-width: 991.98px) {
+    /* Pada layar kecil, Bootstrap row menjadi satu kolom vertikal.
+       Tanpa ini, flex-basis 140px dibaca sebagai lebar panel karena
+       arah flex masih horizontal; akibatnya panel hanya selebar 140px. */
+    .halaman-login .login-layout__row {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+
+    .halaman-login .login-art-panel {
+        width: 100%;
+        max-width: 100%;
+        min-height: 140px;
+        height: 140px;
+        flex: 0 0 140px;
+    }
+
+    .halaman-login .login-map {
+        position: absolute;
+        top: -92px;
+        left: 50%;
+        width: min(560px, 155vw);
+        max-width: none;
+        max-height: none;
+        transform: translateX(-50%);
+    }
+
+    .halaman-login .login-form-panel {
+        width: 100%;
+        max-width: 100%;
+        min-height: calc(100vh - 140px);
+        min-height: calc(100svh - 140px);
+        flex: 1 0 auto;
+        padding: 0 1.25rem .75rem;
+    }
+
+    .halaman-login .login-brand {
+        padding-top: .45rem;
+    }
+
+    .halaman-login .login-brand__image {
+        width: clamp(168px, 45vw, 200px);
+    }
+
+    .halaman-login .login-main {
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding-block: .15rem .75rem;
+    }
+
+    .halaman-login .login-form__title {
+        font-size: clamp(1.8rem, 7vw, 2.15rem);
+    }
+
+    .halaman-login .login-form__help {
+        margin-bottom: .8rem;
+    }
+
+    .halaman-login .login-fields {
+        gap: .7rem;
+    }
+
+    .halaman-login .login-input {
+        min-height: 46px;
+    }
+
+    .halaman-login .login-recovery {
+        margin-top: .35rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .halaman-login .login-form-panel {
+        padding-inline: 1rem;
+    }
+
+    .halaman-login .login-brand__image {
+        width: 160px;
+    }
+
+    .halaman-login .login-form__help {
+        margin-top: .35rem;
+        margin-bottom: .65rem;
+    }
+
+    .halaman-login .login-fields {
+        gap: .55rem;
+    }
+}
+
+@media (max-height: 680px) and (max-width: 991.98px) {
+    .halaman-login .login-form-panel {
+        padding-top: 0;
+    }
+
+    .halaman-login .login-brand {
+        padding-top: 0;
+    }
+
+    .halaman-login .login-main {
+        padding-bottom: .3rem;
+    }
+
+    .halaman-login .login-recovery {
+        margin-top: .15rem;
+    }
+
+    .halaman-login .login-brand__image {
+        width: 145px;
+    }
+
+    .halaman-login .login-fields {
+        gap: .45rem;
+    }
+
+    .halaman-login .login-input {
+        min-height: 42px;
+    }
+
+    .halaman-login .login-submit {
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .halaman-login .login-map__branches path {
+        animation: none;
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+    }
+}

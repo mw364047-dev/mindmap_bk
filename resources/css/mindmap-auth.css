@@ -1,0 +1,315 @@
+/* Gaya halaman masuk dan persetujuan. Warna memakai token dari app.css. */
+.halaman-tamu {
+    margin: 0;
+    background: var(--kertas);
+    color: var(--tinta);
+}
+
+.bingkai-tamu {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    width: min(100% - 2rem, 1080px);
+    margin-inline: auto;
+}
+
+.kepala-tamu {
+    display: flex;
+    min-height: 88px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1.5px solid var(--garis);
+}
+
+.identitas-tamu {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--tinta);
+    text-decoration: none;
+}
+
+.identitas-tamu:hover {
+    color: var(--primer);
+}
+
+.ikon-identitas {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+}
+
+.identitas-tamu strong,
+.identitas-tamu small {
+    display: block;
+    line-height: 1.15;
+}
+
+.identitas-tamu strong {
+    font-family: var(--font-judul);
+    font-size: 1.15rem;
+}
+
+.identitas-tamu small {
+    margin-top: 0.2rem;
+    color: var(--tinta-lembut);
+    font-size: 1rem;
+}
+
+.label-tamu {
+    margin: 0;
+    text-align: right;
+}
+
+.konten-tamu {
+    display: grid;
+    flex: 1;
+    align-content: start;
+    justify-items: center;
+    padding-block: clamp(2rem, 6vw, 4.5rem);
+}
+
+.panel-auth {
+    width: min(100%, 520px);
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    border: 1.5px solid var(--garis);
+    border-radius: 8px;
+    background: var(--kertas-2);
+}
+
+.judul-auth {
+    margin: 0.45rem 0 0;
+    font-family: var(--font-judul);
+    font-size: clamp(1.8rem, 5vw, 2.35rem);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.pengantar-auth {
+    max-width: 62ch;
+    margin: 0.75rem 0 1.5rem;
+    color: var(--tinta-lembut);
+}
+
+.form-auth {
+    display: grid;
+    gap: 1.1rem;
+}
+
+.kelompok-form {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.kelompok-form label,
+.kelompok-form .block {
+    color: var(--tinta);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.input-auth {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.65rem 0.8rem;
+    border: 1.5px solid var(--garis);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--tinta);
+    font: inherit;
+}
+
+.input-auth::placeholder {
+    color: #596663;
+    opacity: 1;
+}
+
+.input-auth:focus-visible,
+.pilihan-persetujuan input:focus-visible,
+.ingat-akun input:focus-visible {
+    outline: 3px solid var(--stabilo);
+    outline-offset: 2px;
+}
+
+.ingat-akun,
+.pilihan-persetujuan {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--tinta);
+    line-height: 1.5;
+}
+
+.ingat-akun input,
+.pilihan-persetujuan input {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+    margin-top: 0.15rem;
+    accent-color: var(--primer);
+}
+
+.tombol-auth {
+    width: 100%;
+    min-height: 48px;
+    cursor: pointer;
+}
+
+.tombol-utama.tombol-auth {
+    border-color: var(--tinta);
+    background: var(--primer);
+    color: #FFFFFF;
+}
+
+.tombol-utama.tombol-auth:hover {
+    background: #0A4945;
+}
+
+.tombol-sekunder.tombol-auth {
+    border-color: var(--garis);
+    background: var(--kertas);
+    color: var(--tinta);
+}
+
+.tombol-sekunder.tombol-auth:hover {
+    background: #E7DDC8;
+}
+
+.error-auth,
+.error-auth p {
+    margin: 0.15rem 0 0;
+    color: #8E281C;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.status-auth {
+    margin-bottom: 1rem;
+    color: var(--sukses-teks);
+    font-weight: 700;
+}
+
+.tautan-bantuan,
+.catatan-akun {
+    margin: 1rem 0 0;
+    color: var(--tinta-lembut);
+    font-size: 1rem;
+}
+
+.tautan-bantuan a {
+    display: inline-block;
+    min-height: 44px;
+    padding-block: 0.4rem;
+}
+
+.catatan-akun {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--garis);
+}
+
+.isi-persetujuan {
+    display: grid;
+    gap: 1rem;
+    margin-block: 1.25rem 1.5rem;
+}
+
+.bagian-persetujuan {
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--primer);
+}
+
+.bagian-persetujuan h2 {
+    margin: 0 0 0.3rem;
+    font-family: var(--font-isi);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.bagian-persetujuan p {
+    margin: 0;
+    color: var(--tinta-lembut);
+}
+
+.form-persetujuan {
+    padding-top: 1.1rem;
+    border-top: 1.5px solid var(--garis);
+}
+
+.form-kembali {
+    margin-top: 0.65rem;
+}
+
+.kaki-tamu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-block: 1rem 1.5rem;
+    border-top: 1px solid var(--garis);
+    color: var(--tinta-lembut);
+    font-size: 1rem;
+}
+
+.panel-dashboard {
+    max-width: 70ch;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border: 1.5px solid var(--garis);
+    border-radius: 8px;
+    background: var(--kertas-2);
+}
+
+.judul-dashboard {
+    margin: 0.4rem 0 0.6rem;
+    font-family: var(--font-judul);
+    font-size: clamp(1.6rem, 4vw, 2.1rem);
+    line-height: 1.2;
+}
+
+.panel-dashboard p:last-child {
+    margin-bottom: 0;
+    color: var(--tinta-lembut);
+}
+
+@media (max-width: 575.98px) {
+    .bingkai-tamu {
+        width: min(100% - 1.25rem, 1080px);
+    }
+
+    .kepala-tamu {
+        min-height: 76px;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.15rem;
+        padding-block: 0.75rem;
+    }
+
+    .label-tamu {
+        text-align: left;
+    }
+
+    .konten-tamu {
+        padding-block: 1.5rem;
+    }
+
+    .panel-auth {
+        padding: 1.15rem;
+    }
+
+    .kaki-tamu {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel-auth *,
+    .panel-dashboard * {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

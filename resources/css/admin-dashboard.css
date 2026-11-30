@@ -1,0 +1,453 @@
+/*
+ * Shell admin: sidebar menempel pada viewport di desktop.
+ * Scroll utama tetap memakai document/body agar wheel dan touch di browser
+ * maupun Chrome Inspect/Device Toolbar bekerja konsisten.
+ */
+body.app-body--admin {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.app-shell--admin {
+    width: 100%;
+    min-height: 100vh;
+    overflow: visible;
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
+}
+
+.app-shell--admin > .role-sidebar--admin {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    align-self: start;
+    width: 100%;
+    height: 100vh;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+    scrollbar-gutter: stable;
+    border-right: 1px solid var(--garis);
+}
+
+.app-shell--admin > .app-main {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+}
+
+.app-shell--admin .app-content {
+    min-width: 0;
+    min-height: 100%;
+}
+
+.role-sidebar--admin .role-sidebar__menu {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+}
+
+.role-sidebar--admin .role-sidebar__panel {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+}
+
+.role-sidebar--admin .role-sidebar__nav {
+    gap: 0.2rem;
+}
+
+.role-sidebar--admin .role-sidebar__link {
+    position: relative;
+    min-height: 46px;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border: 0;
+    border-left: 3px solid transparent;
+    border-radius: 0;
+    color: var(--tinta);
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.role-sidebar--admin .role-sidebar__link:hover {
+    background: var(--kertas);
+    color: var(--primer);
+}
+
+.role-sidebar--admin .role-sidebar__link[aria-current="page"] {
+    border-left-color: var(--primer);
+    background: #E5DCCB;
+    color: var(--primer);
+}
+
+.role-sidebar--admin .role-sidebar__link:focus-visible {
+    z-index: 1;
+    outline: 3px solid var(--stabilo);
+    outline-offset: -3px;
+    box-shadow: none;
+}
+
+.role-sidebar--admin .role-sidebar__link .ui-icon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    stroke-width: 1.75;
+}
+
+.role-sidebar--admin .role-sidebar__bottom {
+    margin-top: auto;
+}
+
+.role-sidebar--admin .role-sidebar__toggle-input,
+.role-sidebar--admin .role-sidebar__toggle-label {
+    display: none;
+}
+
+/* Ringkasan admin: satu judul utama, daftar berbasis baris, bukan kartu. */
+.admin-dashboard {
+    display: grid;
+    width: 100%;
+    max-width: 920px;
+    gap: 1.45rem;
+}
+
+.app-body--admin .page-heading h1 {
+    max-width: 28ch;
+    margin-bottom: 0.45rem;
+    font-size: clamp(2rem, 2.5vw, 2.25rem);
+    line-height: 1.12;
+}
+
+.app-body--admin .page-heading > p:not(.label-kecil) {
+    max-width: 65ch;
+    margin-bottom: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.admin-dashboard-intro {
+    padding: 0 0 1rem;
+    border: 0;
+    border-bottom: 1px solid var(--kertas-2);
+    border-radius: 0;
+    background: transparent;
+}
+
+.admin-dashboard-intro .ui-card__eyebrow {
+    margin: 0 0 0.35rem;
+    color: var(--primer);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.admin-dashboard-intro h2 {
+    margin: 0 0 0.35rem;
+    color: var(--tinta);
+    font-family: var(--font-isi);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.admin-dashboard-intro p:last-child {
+    max-width: 65ch;
+    margin: 0;
+    color: var(--tinta-lembut);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.admin-dashboard-group {
+    position: relative;
+    min-width: 0;
+    padding-top: 0.15rem;
+}
+
+.admin-dashboard-group + .admin-dashboard-group {
+    padding-top: 1rem;
+    border-top: 1px solid var(--kertas-2);
+}
+
+/* Motif cabang tipis yang mengacu pada bentuk logo. */
+.admin-dashboard-group::before {
+    display: block;
+    width: 54px;
+    height: 12px;
+    margin: 0 0 0.45rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 12' fill='none'%3E%3Cpath d='M1 6h17c5 0 7-4 10-4m-10 4c5 0 7 4 10 4M28 6h25' stroke='%23D9CDB8' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left center;
+    content: "";
+}
+
+.admin-dashboard-group h2 {
+    margin: 0 0 0.35rem;
+    padding: 0;
+    border: 0;
+    color: var(--tinta);
+    font-family: var(--font-isi);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.admin-dashboard-links {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-dashboard-links li + li {
+    border-top: 1px solid var(--kertas-2);
+}
+
+.admin-dashboard-link {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 24px;
+    min-height: 70px;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.7rem 0.4rem;
+    border-radius: 0;
+    color: var(--tinta);
+    text-decoration: none;
+    transition: background-color 150ms ease;
+}
+
+.admin-dashboard-link:visited {
+    color: var(--tinta);
+}
+
+.admin-dashboard-link > .ui-icon:first-child {
+    width: 20px;
+    height: 20px;
+    color: var(--primer);
+    stroke-width: 1.75;
+}
+
+.admin-dashboard-link > .ui-icon:last-child {
+    width: 20px;
+    height: 20px;
+    color: var(--primer);
+    stroke-width: 1.75;
+    transition: transform 150ms ease;
+}
+
+.admin-dashboard-link__copy {
+    display: grid;
+    min-width: 0;
+    gap: 0.12rem;
+}
+
+.admin-dashboard-link__title {
+    display: block;
+    color: var(--primer);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.45;
+    text-decoration: none;
+}
+
+.admin-dashboard-link__description {
+    display: block;
+    color: var(--tinta-lembut);
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.55;
+    text-decoration: none;
+}
+
+.admin-dashboard-link:hover {
+    background: var(--kertas-2);
+    color: var(--tinta);
+    text-decoration: none;
+}
+
+.admin-dashboard-link:hover .admin-dashboard-link__title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+
+.admin-dashboard-link:hover > .ui-icon:last-child {
+    transform: translateX(2px);
+}
+
+.admin-dashboard-link:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 3px solid var(--stabilo);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+@media (max-width: 767.98px) {
+    body.app-body--admin {
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .app-shell--admin {
+        min-height: 100vh;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        overflow: visible;
+    }
+
+    .app-shell--admin > .role-sidebar--admin {
+        position: relative;
+        top: auto;
+        z-index: 20;
+        display: grid;
+        grid-template-columns: minmax(112px, 142px) minmax(0, 1fr);
+        align-items: center;
+        gap: 0.75rem;
+        height: auto;
+        min-height: 76px;
+        padding: 0.55rem 0.85rem;
+        overflow: visible;
+        border-right: 0;
+        border-bottom: 1px solid var(--garis);
+    }
+
+    .role-sidebar--admin .brand-mark {
+        grid-column: 1;
+        grid-row: 1;
+        --brand-logo-width: clamp(112px, 36vw, 140px);
+    }
+
+    .role-sidebar--admin .role-sidebar__menu {
+        grid-column: 2;
+        grid-row: 1;
+        display: grid;
+        justify-items: end;
+        gap: 0.15rem;
+        min-width: 0;
+    }
+
+    .role-sidebar--admin .role-sidebar__eyebrow {
+        margin: 0;
+        text-align: right;
+        font-size: 0.72rem;
+        letter-spacing: 0.07em;
+    }
+
+    .role-sidebar--admin .role-sidebar__toggle-input {
+        position: absolute;
+        display: block;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .role-sidebar--admin .role-sidebar__toggle-label {
+        display: inline-flex;
+        min-width: 44px;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        padding: 0.45rem 0.65rem;
+        border: 1px solid var(--garis);
+        border-radius: 4px;
+        color: var(--primer);
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .role-sidebar--admin .role-sidebar__toggle-input:focus-visible + .role-sidebar__toggle-label {
+        outline: 3px solid var(--stabilo);
+        outline-offset: 2px;
+    }
+
+    .role-sidebar--admin .role-sidebar__panel {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        z-index: 30;
+        display: none;
+        max-height: calc(100dvh - 78px);
+        padding: 0.55rem 0.85rem 0.85rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-bottom: 1px solid var(--garis);
+        background: var(--kertas-2);
+    }
+
+    .role-sidebar--admin .role-sidebar__toggle-input:checked ~ .role-sidebar__panel {
+        display: grid;
+        gap: 0.75rem;
+    }
+
+    .role-sidebar--admin .role-sidebar__nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .role-sidebar--admin .role-sidebar__link {
+        min-width: 0;
+        padding-inline: 0.55rem;
+        font-size: 0.95rem;
+    }
+
+    .role-sidebar--admin .role-sidebar__bottom {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(92px, auto);
+        align-items: center;
+        gap: 0.65rem;
+        margin: 0;
+        padding-top: 0.7rem;
+        border-top: 1px solid var(--kertas-2);
+    }
+
+    .role-sidebar--admin .role-sidebar__logout {
+        width: 100%;
+    }
+
+    .app-shell--admin > .app-main {
+        height: auto;
+        min-height: calc(100vh - 76px);
+        overflow: visible;
+    }
+
+    .app-body--admin .page-heading h1 {
+        font-size: clamp(2rem, 5vw, 2.2rem);
+    }
+}
+
+@media (max-width: 420px) {
+    .role-sidebar--admin .role-sidebar__nav {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-dashboard-link {
+        grid-template-columns: 24px minmax(0, 1fr) 22px;
+        gap: 0.6rem;
+        padding-inline: 0.2rem;
+    }
+
+    .admin-dashboard-link__description {
+        font-size: 0.9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .role-sidebar--admin .role-sidebar__link,
+    .admin-dashboard-link,
+    .admin-dashboard-link > .ui-icon:last-child {
+        transition: none;
+    }
+}

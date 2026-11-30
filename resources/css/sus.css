@@ -1,0 +1,276 @@
+/* Angket SUS, lencana dan rekap agregat */
+.sus-page {
+    display: grid;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 980px;
+    margin-inline: auto;
+}
+
+.sus-instruction,
+.sus-admin-settings {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.1rem 1.2rem;
+    border: var(--border);
+    border-left: 5px solid var(--info);
+    border-radius: var(--radius);
+    background: var(--kertas-2);
+}
+
+.sus-instruction > .ui-icon { margin-top: .2rem; color: var(--info-teks); }
+.sus-instruction h2,
+.sus-admin-settings h2 { margin: 0 0 .3rem; font-family: var(--font-isi); font-size: 1.15rem; font-weight: 700; }
+.sus-instruction p,
+.sus-admin-settings p { margin: 0; color: var(--tinta-lembut); }
+
+.sus-scale-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem .8rem;
+    margin-top: .8rem;
+}
+
+.sus-scale-legend span {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    gap: .35rem;
+    color: var(--tinta);
+    font-size: 1rem;
+}
+
+.sus-scale-legend strong {
+    display: inline-grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border: var(--border);
+    border-radius: 50%;
+    background: var(--kertas);
+}
+
+.sus-deadline-note,
+.sus-deadline-current {
+    margin: 0;
+    padding: .75rem .9rem;
+    border: 1px solid var(--tinta-lembut);
+    border-radius: var(--radius);
+    color: var(--tinta-lembut);
+    background: var(--kertas-2);
+}
+
+.sus-form { display: grid; gap: .85rem; }
+.sus-question {
+    min-width: 0;
+    margin: 0;
+    padding: 1rem;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--kertas);
+}
+
+.sus-question legend {
+    display: flex;
+    width: 100%;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: 0;
+    color: var(--tinta);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.sus-question__number {
+    display: inline-grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    border: var(--border);
+    border-radius: 50%;
+    background: var(--stabilo);
+    color: var(--tinta);
+}
+
+.sus-options {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(44px, 1fr));
+    gap: .5rem;
+    margin-top: .9rem;
+}
+
+.sus-option {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    min-height: 48px;
+    place-items: center;
+    border: 1px solid var(--tinta-lembut);
+    border-radius: var(--radius);
+    background: var(--kertas-2);
+    color: var(--tinta);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sus-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.sus-option:has(input:checked),
+.sus-option.is-selected {
+    border: 2px solid var(--primer);
+    background: var(--stabilo);
+    color: var(--tinta);
+}
+
+.sus-option:has(input:focus-visible) {
+    outline: 3px solid var(--stabilo);
+    outline-offset: 2px;
+    box-shadow: var(--focus-shadow);
+}
+
+.sus-form--readonly .sus-option { cursor: default; }
+.sus-field-error { margin: .5rem 0 0; color: var(--tinta); font-weight: 700; }
+.sus-question.is-invalid { border-color: var(--aksen-garis); }
+
+.sus-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: .5rem;
+}
+.sus-form-footer p { max-width: 52ch; margin: 0; color: var(--tinta-lembut); }
+.sus-page-actions { display: flex; justify-content: flex-start; margin-top: .25rem; }
+
+.sus-report-heading,
+.sus-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.sus-report-heading > div p:last-child { margin: 0; color: var(--tinta-lembut); }
+.sus-report-eyebrow { margin: 0 0 .2rem; color: var(--primer); font-size: 1rem; font-weight: 700; letter-spacing: .07em; }
+
+.sus-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem;
+}
+.sus-metric {
+    display: grid;
+    gap: .2rem;
+    padding: 1.1rem;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--kertas-2);
+}
+.sus-metric span { color: var(--tinta-lembut); font-weight: 700; }
+.sus-metric strong { font-family: var(--font-judul); font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.1; }
+.sus-metric small { color: var(--tinta-lembut); }
+
+.sus-report-section,
+.sus-admin-settings {
+    padding: 1rem;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--kertas-2);
+}
+.sus-section-heading h2 { margin: 0; font-size: 1.5rem; }
+.sus-table-wrap { overflow-x: auto; border: 1px solid var(--garis); border-radius: var(--radius); background: var(--kertas); }
+.sus-table { width: 100%; border-collapse: collapse; text-align: left; }
+.sus-table th,
+.sus-table td { padding: .75rem .85rem; border-bottom: 1px solid var(--garis); }
+.sus-table thead th { background: var(--kertas-2); font-weight: 700; }
+.sus-table tbody tr:last-child th,
+.sus-table tbody tr:last-child td { border-bottom: 0; }
+
+.sus-admin-settings {
+    grid-template-columns: minmax(0, 1fr);
+}
+.sus-deadline-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .65rem .8rem;
+    align-items: end;
+}
+.sus-deadline-form label { grid-column: 1 / -1; font-weight: 700; }
+.sus-deadline-form input {
+    width: 100%;
+    min-height: 48px;
+    padding: .65rem .75rem;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--kertas);
+    color: var(--tinta);
+}
+
+.student-achievements,
+.student-sus-invite {
+    display: grid;
+    gap: .85rem;
+    padding: 1rem;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--kertas-2);
+}
+.student-achievements__heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .75rem;
+}
+.student-achievements__heading h2,
+.student-sus-invite h2 { margin: 0; font-size: 1.45rem; }
+.student-achievements__heading > span { color: var(--tinta-lembut); font-weight: 700; white-space: nowrap; }
+.student-achievements__empty { margin: 0; color: var(--tinta-lembut); }
+.student-achievements__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; list-style: none; margin: 0; padding: 0; }
+.student-achievement {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: .75rem;
+    padding: .7rem;
+    border: 1px solid var(--garis);
+    border-radius: var(--radius);
+    background: var(--kertas);
+}
+.student-achievement__icon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border: 1px solid var(--garis); border-radius: 50%; background: var(--stabilo); }
+.student-achievement strong,
+.student-achievement small { display: block; }
+.student-achievement small { margin-top: .1rem; color: var(--tinta-lembut); }
+.student-sus-invite { grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-left: 5px solid var(--primer); }
+.student-sus-invite p { margin: .35rem 0 0; color: var(--tinta-lembut); }
+.student-sus-invite__status { display: flex; align-items: center; gap: .4rem; color: var(--sukses-teks) !important; font-weight: 700; }
+
+@media (max-width: 640px) {
+    .sus-page { gap: 1rem; }
+    .sus-instruction { grid-template-columns: 1fr; }
+    .sus-scale-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sus-scale-legend span:last-child { grid-column: 1 / -1; }
+    .sus-question { padding: .8rem; }
+    .sus-options { gap: .35rem; }
+    .sus-option { min-height: 46px; }
+    .sus-form-footer,
+    .sus-report-heading,
+    .sus-section-heading { align-items: stretch; flex-direction: column; }
+    .sus-form-footer .ui-button,
+    .sus-report-heading .ui-button { width: 100%; }
+    .sus-metrics { grid-template-columns: 1fr 1fr; }
+    .sus-deadline-form { grid-template-columns: 1fr; }
+    .sus-deadline-form .ui-button { width: 100%; }
+    .student-achievements__list { grid-template-columns: 1fr; }
+    .student-sus-invite { grid-template-columns: 1fr; }
+    .student-sus-invite .ui-button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sus-page *, .student-achievements *, .student-sus-invite * { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
