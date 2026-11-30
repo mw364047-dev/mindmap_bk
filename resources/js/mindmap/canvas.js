@@ -21,7 +21,7 @@ if (editor) {
 
     const palette = {
         primer: readToken('--primer'),
-        aksen: readToken('--aksen-garis'),
+        aksen: readToken('--aksen') || '#D9622B',
         stabilo: readToken('--stabilo-garis'),
         sukses: readToken('--sukses-teks'),
         info: readToken('--info-teks'),

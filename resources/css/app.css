@@ -46,6 +46,7 @@
     --tinta-lembut: #4A5B59;
     --primer: #0F5C57;
     --aksen: #D9622B;
+    --aksen-garis: var(--aksen);
     --stabilo: #F2C94C;
     --sukses: #2F7D4F;
     --info: #2A6F97;
